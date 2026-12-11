@@ -21,6 +21,7 @@ import io
 import json
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -113,18 +114,28 @@ class ImageConverter:
         self.delay = float(cfg.get("delay_seconds", 0.2))
         self.new = 0
         self.reused = 0
+        self.errors: dict[str, int] = {}
+        self.error_samples: list[str] = []
+        self.lock = threading.Lock()
 
     def download(self, url: str) -> bytes | None:
+        last = None
         for i in range(3):
             try:
                 r = self.s.get(url, timeout=30)
                 if r.status_code == 200 and r.content:
                     return r.content
+                last = r.status_code
                 if r.status_code in (403, 404, 410):
-                    return None
-            except requests.RequestException:
-                pass
+                    break
+            except requests.RequestException as e:
+                last = type(e).__name__
             time.sleep(3 * (i + 1))
+        # 失敗の理由（HTTPの番号など）を記録する
+        with self.lock:
+            self.errors[str(last)] = self.errors.get(str(last), 0) + 1
+            if len(self.error_samples) < 5:
+                self.error_samples.append(f"{last} {url}")
         return None
 
     def convert(self, url: str) -> str | None:
@@ -136,7 +147,6 @@ class ImageConverter:
         data = self.download(url)
         time.sleep(self.delay)
         if data is None:
-            log("  画像を取得できませんでした:", url)
             return None
         try:
             jpg = to_jpeg(data, int(self.cfg.get("image_quality", 85)), int(self.cfg.get("image_min_width") or 0))
@@ -215,8 +225,10 @@ def run(cfg: dict, local_source: str | None = None) -> dict:
                     if on_err == "noimage" and cfg.get("fallback_image"):
                         r[i] = cfg["fallback_image"]
 
+    if conv.errors:
+        log("  画像を取得できなかった理由（HTTPの番号: 件数）:", conv.errors, "例:", conv.error_samples)
     if targets and len([v for v in results.values() if v]) == 0:
-        raise StopUpdate("画像が1枚も変換できませんでした。サイトに接続できているか確認してください")
+        raise StopUpdate(f"画像が1枚も取得できませんでした（理由 HTTPの番号: 件数 = {conv.errors} / 例: {conv.error_samples[:2]}）")
 
     DOCS.mkdir(parents=True, exist_ok=True)
     tmp = FEED_PATH.with_suffix(".csv.tmp")
@@ -241,6 +253,7 @@ def run(cfg: dict, local_source: str | None = None) -> dict:
         "images_failed": len(targets) - len(used),
         "failed_ids": failed_rows[:50],
         "images_removed": removed,
+        "image_errors": conv.errors,
         "message": "",
     }
     STATUS_PATH.write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
