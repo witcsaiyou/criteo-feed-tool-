@@ -1,0 +1,36 @@
+# ============================================================
+#  Criteo フィード 画像変換ツール 設定ファイル
+#  dfplus.io が作った Criteo 用CSVの「bigimage」だけを JPEG に差し替えます
+# ============================================================
+
+# 元のフィード（dfplus.io の Criteo チャネルの出力URL）
+source_url: "https://dfplusio.s3.ap-northeast-1.amazonaws.com/sites/248730/criteo/channels/365653/export-9744ee45336d72f3c8.csv"
+
+# 変換後のフィードと画像を公開するURL（GitHub Pages のURL）
+#   例: https://あなたのGitHubユーザー名.github.io/criteo-feed-tool
+#   ※ GitHub Pages を有効にしたら必ず書きかえてください（最後の / は不要）
+public_base_url: "https://YOUR-NAME.github.io/criteo-feed-tool"
+
+# JPEG に変える画像の列（複数指定可。dfplus.io で列名を変えたらここも変える）
+image_columns: ["bigimage"]
+
+# この拡張子の画像だけ変換する（jpg / png / gif はそのまま使う）
+convert_extensions: ["webp"]
+
+# ---- 画像 ----
+image_quality: 85         # JPEG の画質（1〜100）
+image_min_width: 0        # これより幅が小さい画像を拡大する（0 = 拡大しない）
+
+# ---- 安全装置 ----
+# 元フィードの行数が、前回より この割合 以上減っていたら更新を止める（0.5 = 半分以下で停止）
+max_drop_ratio: 0.5
+# 画像の変換に失敗した行の扱い
+#   keep   : 元の webp のURLのまま残す（Criteo 側でその求人だけ画像エラーになる）
+#   noimage: 下の fallback_image に差し替える
+on_image_error: "noimage"
+fallback_image: "https://koujoukyujin.world/common/images/job/no_image.jpg"
+
+# ---- 通信 ----
+concurrency: 4
+delay_seconds: 0.2
+user_agent: "WorldIntec-CriteoFeedConverter/2.0"

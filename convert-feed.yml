@@ -1,0 +1,45 @@
+name: Criteoフィード画像変換
+
+on:
+  schedule:
+    # 6時間ごと（日本時間 2:17 / 8:17 / 14:17 / 20:17）  ※ cron は UTC 表記
+    - cron: "17 5,11,17,23 * * *"
+  workflow_dispatch:      # 「Run workflow」ボタンで手動実行もできる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert-feed
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ライブラリを入れる
+        run: pip install -r requirements.txt
+
+      - name: フィードを変換する
+        run: python convert_feed.py
+
+      - name: 結果を保存（GitHub Pages に反映）
+        if: always()
+        run: |
+          git config user.name  "feed-bot"
+          git config user.email "feed-bot@users.noreply.github.com"
+          git add -A docs
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "フィード更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
