@@ -9,7 +9,7 @@ source_url: "https://dfplusio.s3.ap-northeast-1.amazonaws.com/sites/248730/crite
 # 変換後のフィードと画像を公開するURL（GitHub Pages のURL）
 #   例: https://あなたのGitHubユーザー名.github.io/criteo-feed-tool
 #   ※ GitHub Pages を有効にしたら必ず書きかえてください（最後の / は不要）
-public_base_url: "https://YOUR-NAME.github.io/criteo-feed-tool"
+public_base_url: "https://witcsaiyou.github.io/criteo-feed-tool-"
 
 # JPEG に変える画像の列（複数指定可。dfplus.io で列名を変えたらここも変える）
 image_columns: ["bigimage"]
