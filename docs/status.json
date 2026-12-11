@@ -1,5 +1,5 @@
 {
   "ok": false,
-  "checked_at": "2026-12-11T13:29:13+09:00",
-  "message": "画像が1枚も変換できませんでした。サイトに接続できているか確認してください"
+  "checked_at": "2026-12-11T13:34:59+09:00",
+  "message": "画像が1枚も取得できませんでした（理由 HTTPの番号: 件数 = {'403': 898} / 例: ['403 https://koujoukyujin.world/userdata/images/00917662.webp', '403 https://koujoukyujin.world/userdata/images/00917649.webp']）"
 }
