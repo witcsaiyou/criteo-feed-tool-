@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-17T20:46:02+09:00",
+  "updated_at": "2026-12-18T06:19:20+09:00",
   "rows": 947,
   "images_total": 921,
   "images_new": 0,
@@ -18,7 +18,7 @@
     "5260-00",
     "4977-00"
   ],
-  "images_removed": 7,
+  "images_removed": 0,
   "image_errors": {
     "403": 10
   },
