@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T20:27:37+09:00",
+  "updated_at": "2026-12-19T06:14:05+09:00",
   "rows": 944,
   "images_total": 919,
-  "images_new": 40,
-  "images_reused": 879,
+  "images_new": 0,
+  "images_reused": 919,
   "images_failed": 0,
   "failed_ids": [],
-  "images_removed": 41,
+  "images_removed": 0,
   "image_errors": {},
   "message": ""
 }
