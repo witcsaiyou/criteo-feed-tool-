@@ -1,17 +1,13 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T11:29:34+09:00",
-  "rows": 947,
-  "images_total": 921,
-  "images_new": 9,
-  "images_reused": 911,
-  "images_failed": 1,
-  "failed_ids": [
-    "4977-00"
-  ],
-  "images_removed": 0,
-  "image_errors": {
-    "404": 1
-  },
+  "updated_at": "2026-12-18T20:27:37+09:00",
+  "rows": 944,
+  "images_total": 919,
+  "images_new": 40,
+  "images_reused": 879,
+  "images_failed": 0,
+  "failed_ids": [],
+  "images_removed": 41,
+  "image_errors": {},
   "message": ""
 }
