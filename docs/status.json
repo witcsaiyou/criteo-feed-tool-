@@ -1,26 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T06:19:20+09:00",
+  "updated_at": "2026-12-18T11:29:34+09:00",
   "rows": 947,
   "images_total": 921,
-  "images_new": 0,
+  "images_new": 9,
   "images_reused": 911,
-  "images_failed": 10,
+  "images_failed": 1,
   "failed_ids": [
-    "62456-01",
-    "62456-00",
-    "4044-09",
-    "53965-00",
-    "53675-00",
-    "2785-03",
-    "51996-00",
-    "49063-00",
-    "5260-00",
     "4977-00"
   ],
   "images_removed": 0,
   "image_errors": {
-    "403": 10
+    "404": 1
   },
   "message": ""
 }
