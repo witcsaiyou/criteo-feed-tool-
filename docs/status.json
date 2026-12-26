@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "updated_at": "2026-12-26T20:47:03+09:00",
+  "updated_at": "2026-12-27T05:58:16+09:00",
   "rows": 926,
   "images_total": 899,
-  "images_new": 92,
-  "images_reused": 802,
+  "images_new": 0,
+  "images_reused": 894,
   "images_failed": 5,
   "failed_ids": [
     "50492-05",
@@ -15,7 +15,7 @@
   ],
   "images_removed": 0,
   "image_errors": {
-    "404": 5
+    "403": 5
   },
   "message": ""
 }
